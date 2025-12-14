@@ -37,32 +37,6 @@ Designed to demonstrate network programming concepts learned from our CSNETWK cl
 └── tests/                     # Automated test suite
 ```
 
-## How to Run
-No external dependencies are required. The project uses the standard Python library.
-
-### 1. Start the Host
-The host initiates the game server.
-
-```bash
-python scripts/interactive_battle.py host
-# Follow prompts to set port (default 8888) and select Pokemon
-```
-
-### 2. Start the Joiner
-The joiner connects to the host's IP address.
-
-```bash
-python scripts/interactive_battle.py joiner
-# Enter Host IP (use 127.0.0.1 for local) and Host Port
-```
-
-### 3. (Optional) Start a Spectator
-Spectators can join at any time.
-
-```bash
-python scripts/interactive_battle.py spectator
-```
-
 ## Project Workflow & Logic
 
 The system operates on a strictly defined **RFC PokeProtocol** specification. Below is the complete lifecycle of a battle session.
@@ -154,4 +128,34 @@ Because UDP does not guarantee delivery, a **ReliabilityLayer** wraps all critic
 
   * The receiver tracks processed sequence numbers.
   * Duplicate packets caused by latency or retransmission are safely ignored.
+
+
+<br>
+
+## How to Run
+No external dependencies are required. The project uses the standard Python library.
+
+### 1. Start the Host
+The host initiates the game server.
+
+```bash
+python scripts/interactive_battle.py host
+# Follow prompts to set port (default 8888) and select Pokemon
+```
+
+### 2. Start the Joiner
+The joiner connects to the host's IP address.
+
+```bash
+python scripts/interactive_battle.py joiner
+# Enter Host IP (use 127.0.0.1 for local) and Host Port
+```
+
+### 3. (Optional) Start a Spectator
+Spectators can join at any time.
+
+```bash
+python scripts/interactive_battle.py spectator
+```
+
 
